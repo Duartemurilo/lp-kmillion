@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Endereço antigo do post (era publicado direto na raiz). Ainda é o
+        // que a agência e o cliente usam em links: sem isso dá 404.
+        source: "/estoque-parado",
+        destination: "/blog/estoque-parado",
+        permanent: true,
+      },
+      {
         // O arquivo do post fica em public/blog/<slug>/index.html e também
         // abriria por esse endereço, cru (sem os ajustes de lib/blog.ts).
         // Um endereço só para cada post.
